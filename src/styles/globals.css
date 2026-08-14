@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fbfbfa;
+  --surface: #fff;
+  --surface-muted: #f3f5f5;
+  --surface-selected: #dfe7eb;
+  --text-primary: #262a2c;
+  --text-secondary: #73797c;
+  --text-muted: #9ca1a4;
+  --border: #e5e8e9;
+  --border-strong: #cdd3d5;
+  --accent: #3f7894;
+  --accent-hover: #32677f;
+  --success: #678b7b;
+  --warning: #c99c3e;
+  --danger: #cc6666;
+  color: var(--text-primary);
+  background: var(--background);
+  font-family: Inter, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 720px;
+  min-height: 100vh;
+}
+button {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.app-frame {
+  min-height: 100vh;
+  background: var(--background);
+}
+.title-bar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  background: #202426;
+  color: #f2f4f4;
+  padding-left: 14px;
+  user-select: none;
+}
+.wordmark,
+.sidebar-label,
+.eyebrow,
+.panel-status {
+  font-family: "Geist Mono", "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wordmark {
+  font-size: 12px;
+  font-weight: 700;
+}
+.title-bar-status {
+  margin-left: 12px;
+  color: #aab2b5;
+  font-size: 12px;
+}
+.window-controls {
+  display: flex;
+  height: 100%;
+  margin-left: auto;
+}
+.window-control {
+  width: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #dce1e2;
+  background: transparent;
+  cursor: pointer;
+}
+.window-control:hover {
+  background: #343a3d;
+}
+.close-control:hover {
+  background: #b54646;
+  color: #fff;
+}
+.app-body {
+  min-height: calc(100vh - 38px);
+  display: flex;
+}
+.sidebar {
+  width: 208px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 12px 14px;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+.sidebar-label {
+  margin: 0 10px 10px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.navigation-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.navigation-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-family: "Geist Mono", "JetBrains Mono", monospace;
+  font-size: 12px;
+  text-decoration: none;
+}
+.navigation-link:hover {
+  color: var(--text-primary);
+  background: var(--surface-muted);
+}
+.navigation-link.is-active {
+  color: var(--text-primary);
+  background: var(--surface-selected);
+}
+.sidebar-footer {
+  margin-top: auto;
+}
+.privacy-status {
+  margin: 16px 10px 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.privacy-status span {
+  color: var(--success);
+  font-size: 10px;
+}
+.page-content {
+  flex: 1;
+  padding: 24px;
+  overflow: auto;
+}
+.module-page {
+  max-width: 1040px;
+}
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+h1,
+h2 {
+  margin: 0;
+  font-family: "Geist Mono", "JetBrains Mono", monospace;
+  font-weight: 600;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 15px;
+}
+.page-description {
+  max-width: 560px;
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+.summary-card,
+.empty-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.summary-card {
+  min-height: 164px;
+  padding: 18px;
+}
+.summary-card span,
+.summary-card p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.summary-card strong {
+  display: block;
+  margin: 20px 0 12px;
+  font-family: "Geist Mono", "JetBrains Mono", monospace;
+  font-size: 26px;
+}
+.summary-card p {
+  margin: 0;
+  line-height: 1.55;
+}
+.empty-panel {
+  max-width: 650px;
+  margin-top: 30px;
+  padding: 24px;
+}
+.panel-status {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+.empty-panel p {
+  margin: 9px 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+@media (max-width: 800px) {
+  body {
+    min-width: 0;
+  }
+  .sidebar {
+    width: 176px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
