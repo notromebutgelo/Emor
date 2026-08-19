@@ -25,7 +25,7 @@
 | Native application   | Rust, Tauri commands, Tokio                                            | Native data ownership and typed command contracts.                                                      |
 | Encrypted database   | SQLCipher via `rusqlite`                                               | Whole-database encryption; choose `bundled-sqlcipher-vendored-openssl` for reproducible Windows builds. |
 | Migrations           | `rusqlite_migration` or project-owned versioned SQL                    | Deterministic, forward-only schema evolution.                                                           |
-| Secret/key container | Tauri Stronghold                                                       | Stores wrapped key material, never plaintext notes or passwords.                                        |
+| Key metadata         | Versioned native dual-envelope file                                    | Stores independent master and recovery DEK envelopes, never plaintext notes, passwords, or the DEK.     |
 | Password derivation  | Argon2id                                                               | Derives wrapping keys from the master password and recovery key.                                        |
 | Search               | SQLCipher-compatible SQLite FTS5                                       | Local full-text search inside the encrypted database.                                                   |
 | Tests                | Vitest, React Testing Library, Playwright, Rust unit/integration tests | Covers UI, native behavior, and the packaged-app smoke path.                                            |
@@ -44,23 +44,23 @@ React renderer (untrusted presentation layer)
           -> encrypted SQLCipher database / app-data file directory
 
 Master password or recovery key
-  -> Argon2id-derived wrapping key
-    -> unwraps a random database-encryption key held by Stronghold
+  -> independent Argon2id-derived wrapping key
+    -> independently unwraps the same random database-encryption key (DEK)
       -> opens SQLCipher database
 ```
 
 The renderer never receives generic database, filesystem, crypto, or key-store
 access. It must not receive the database-encryption key or persist the master
 password. Tauri capabilities permit only required core window operations and
-specific Stronghold use; all data operations go through application commands.
+key-metadata access; all data operations go through application commands.
 
 ## Master password and recovery-key design
 
 1. During onboarding, generate a random database-encryption key (DEK).
 2. Derive a key-encryption key (KEK) from the master password using Argon2id
    with a unique salt and calibrated parameters.
-3. Encrypt the DEK with the master KEK and store only the wrapped DEK and
-   metadata in Stronghold.
+3. Encrypt the DEK with the master KEK using XChaCha20-Poly1305 and store only
+   the wrapped DEK and versioned non-secret metadata in the app-data directory.
 4. Generate a high-entropy, one-time recovery key. Display it once and require
    the user to confirm it was saved. Derive a distinct recovery KEK and store a
    second wrapped copy of the DEK.
@@ -79,8 +79,8 @@ a dedicated review and tests before implementation.
 %LOCALAPPDATA%/com.emor.life-os/
 ├── data/
 │   └── emor.db                  # SQLCipher-encrypted database
-├── stronghold/
-│   └── emor.hold                # wrapped-DEK records and key metadata
+├── security/
+│   └── metadata.json            # wrapped-DEK envelopes and non-secret metadata
 ├── attachments/                 # reserved; no MVP attachment support
 ├── logs/                        # operational logs only, no user content
 └── backups/                     # temporary staging only; never silent exports

@@ -32,10 +32,7 @@ packaged and opened. No product module is implemented in this milestone.
 
 ## Milestone 2: encryption foundation and Notes vertical slice
 
-Plan and review this as a separate approval before code. It will introduce the
-onboarding/master-password/recovery-key flow, SQLCipher opening and migrations,
-narrow Note commands, and the first persistent plain-text note workflow.
-
-Before that milestone can start, the security design must specify Argon2id
-parameters, session-lock behavior, recovery-key encoding/confirmation, failure
-messages, backup format, and test vectors.
+The detailed, approval-ready plan is in
+[docs/milestone-2-plan.md](docs/milestone-2-plan.md). It covers master-password
+and recovery-key setup, SQLCipher, 30-minute locking, rich Notes, colored
+Notes-only folders, tests, and the security proof-of-concept gate.

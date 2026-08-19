@@ -18,5 +18,19 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+argon2 = { version = "0.5.3", features = ["password-hash"] }
+chacha20poly1305 = "0.11.0"
+hex = "0.4.3"
+rand = { version = "0.10.2", features = ["std_rng"] }
+rusqlite = { version = "0.40.2", default-features = false, features = ["bundled-sqlcipher-vendored-openssl", "uuid", "serde_json"] }
+rusqlite_migration = "2.6.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
 tauri = { version = "2", features = [] }
+thiserror = "2.0.20"
+uuid = { version = "1.24.0", features = ["v7", "serde"] }
+zeroize = { version = "1.9.0", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
 
